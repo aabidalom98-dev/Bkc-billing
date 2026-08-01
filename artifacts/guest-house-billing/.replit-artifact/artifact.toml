@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "BKC Guest House Billing"
+description = "A complete guest house billing and invoice management system for BKC Mumbai Residency. Lets staff create, manage, and print professional invoices with automatic company stamp and handwritten signature generation."
+version = "1.0.0"
+id = "artifacts/guest-house-billing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24174
+
+[services.development]
+run = "pnpm --filter @workspace/guest-house-billing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/guest-house-billing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/guest-house-billing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24174"
+BASE_PATH = "/"

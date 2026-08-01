@@ -3,13 +3,17 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Guest House Billing App API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: bills
+    description: Guest billing operations
+  - name: settings
+    description: Guest house settings
 paths:
   /healthz:
     get:
@@ -24,6 +28,167 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /bills:
+    get:
+      operationId: listBills
+      tags: [bills]
+      summary: List all bills
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search by guest name, mobile, room number, or invoice number
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: Filter by status (draft, saved, printed)
+      responses:
+        "200":
+          description: List of bills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bill"
+    post:
+      operationId: createBill
+      tags: [bills]
+      summary: Create a new bill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  /bills/stats:
+    get:
+      operationId: getBillStats
+      tags: [bills]
+      summary: Get billing statistics
+      responses:
+        "200":
+          description: Billing statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BillStats"
+
+  /bills/next-invoice-number:
+    get:
+      operationId: getNextInvoiceNumber
+      tags: [bills]
+      summary: Get the next auto-increment invoice number
+      responses:
+        "200":
+          description: Next invoice number
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NextInvoiceNumber"
+
+  /bills/{id}:
+    get:
+      operationId: getBill
+      tags: [bills]
+      summary: Get a single bill
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Bill found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBill
+      tags: [bills]
+      summary: Update a bill
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteBill
+      tags: [bills]
+      summary: Delete a bill
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: number
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get guest house settings
+      responses:
+        "200":
+          description: Settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update guest house settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsUpdate"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +199,359 @@ components:
       required:
         - status
 
+    ChargeItem:
+      type: object
+      required: [description, quantity, rate, amount]
+      properties:
+        description:
+          type: string
+        quantity:
+          type: number
+        rate:
+          type: number
+        amount:
+          type: number
+
+    Bill:
+      type: object
+      required:
+        - id
+        - invoiceNumber
+        - guestName
+        - mobileNumber
+        - numberOfGuests
+        - roomNumber
+        - roomType
+        - checkInDate
+        - checkInTime
+        - checkOutDate
+        - checkOutTime
+        - numberOfNights
+        - ratePerNight
+        - charges
+        - subtotal
+        - discount
+        - cgst
+        - sgst
+        - igst
+        - roundOff
+        - grandTotal
+        - paymentMethod
+        - amountPaid
+        - balance
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: number
+        invoiceNumber:
+          type: string
+        guestName:
+          type: string
+        mobileNumber:
+          type: string
+        address:
+          type: ["string", "null"]
+        idProofType:
+          type: ["string", "null"]
+        idNumber:
+          type: ["string", "null"]
+        numberOfGuests:
+          type: number
+        roomNumber:
+          type: string
+        roomType:
+          type: string
+        checkInDate:
+          type: string
+        checkInTime:
+          type: string
+        checkOutDate:
+          type: string
+        checkOutTime:
+          type: string
+        numberOfNights:
+          type: number
+        ratePerNight:
+          type: number
+        charges:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChargeItem"
+        subtotal:
+          type: number
+        discount:
+          type: number
+        cgst:
+          type: number
+        sgst:
+          type: number
+        igst:
+          type: number
+        roundOff:
+          type: number
+        grandTotal:
+          type: number
+        paymentMethod:
+          type: string
+        amountPaid:
+          type: number
+        balance:
+          type: number
+        transactionId:
+          type: ["string", "null"]
+        status:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    BillInput:
+      type: object
+      required:
+        - guestName
+        - mobileNumber
+        - numberOfGuests
+        - roomNumber
+        - roomType
+        - checkInDate
+        - checkInTime
+        - checkOutDate
+        - checkOutTime
+        - numberOfNights
+        - ratePerNight
+        - charges
+        - subtotal
+        - discount
+        - cgst
+        - sgst
+        - igst
+        - roundOff
+        - grandTotal
+        - paymentMethod
+        - amountPaid
+        - balance
+      properties:
+        guestName:
+          type: string
+        mobileNumber:
+          type: string
+        address:
+          type: string
+        idProofType:
+          type: string
+        idNumber:
+          type: string
+        numberOfGuests:
+          type: number
+        roomNumber:
+          type: string
+        roomType:
+          type: string
+        checkInDate:
+          type: string
+        checkInTime:
+          type: string
+        checkOutDate:
+          type: string
+        checkOutTime:
+          type: string
+        numberOfNights:
+          type: number
+        ratePerNight:
+          type: number
+        charges:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChargeItem"
+        subtotal:
+          type: number
+        discount:
+          type: number
+        cgst:
+          type: number
+        sgst:
+          type: number
+        igst:
+          type: number
+        roundOff:
+          type: number
+        grandTotal:
+          type: number
+        paymentMethod:
+          type: string
+        amountPaid:
+          type: number
+        balance:
+          type: number
+        transactionId:
+          type: string
+        status:
+          type: string
+
+    BillUpdate:
+      type: object
+      properties:
+        guestName:
+          type: string
+        mobileNumber:
+          type: string
+        address:
+          type: string
+        idProofType:
+          type: string
+        idNumber:
+          type: string
+        numberOfGuests:
+          type: number
+        roomNumber:
+          type: string
+        roomType:
+          type: string
+        checkInDate:
+          type: string
+        checkInTime:
+          type: string
+        checkOutDate:
+          type: string
+        checkOutTime:
+          type: string
+        numberOfNights:
+          type: number
+        ratePerNight:
+          type: number
+        charges:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChargeItem"
+        subtotal:
+          type: number
+        discount:
+          type: number
+        cgst:
+          type: number
+        sgst:
+          type: number
+        igst:
+          type: number
+        roundOff:
+          type: number
+        grandTotal:
+          type: number
+        paymentMethod:
+          type: string
+        amountPaid:
+          type: number
+        balance:
+          type: number
+        transactionId:
+          type: string
+        status:
+          type: string
+
+    BillStats:
+      type: object
+      required:
+        - totalBills
+        - totalRevenue
+        - billsThisMonth
+        - revenueThisMonth
+        - savedBills
+        - draftBills
+      properties:
+        totalBills:
+          type: number
+        totalRevenue:
+          type: number
+        billsThisMonth:
+          type: number
+        revenueThisMonth:
+          type: number
+        savedBills:
+          type: number
+        draftBills:
+          type: number
+
+    NextInvoiceNumber:
+      type: object
+      required: [invoiceNumber]
+      properties:
+        invoiceNumber:
+          type: string
+
+    Settings:
+      type: object
+      required:
+        - id
+        - guestHouseName
+        - address
+        - phoneNumber
+      properties:
+        id:
+          type: number
+        guestHouseName:
+          type: string
+        address:
+          type: string
+        phoneNumber:
+          type: string
+        gstin:
+          type: ["string", "null"]
+        logo:
+          type: ["string", "null"]
+        cgstRate:
+          type: number
+        sgstRate:
+          type: number
+        igstRate:
+          type: number
+        thankYouMessage:
+          type: ["string", "null"]
+        authorizedSignatory:
+          type: ["string", "null"]
+        signatureStyle:
+          type: ["string", "null"]
+        signatureSize:
+          type: ["string", "null"]
+        signatureColor:
+          type: ["string", "null"]
+        showSignature:
+          type: ["boolean", "null"]
+        showStamp:
+          type: ["boolean", "null"]
+
+    SettingsUpdate:
+      type: object
+      properties:
+        guestHouseName:
+          type: string
+        address:
+          type: string
+        phoneNumber:
+          type: string
+        gstin:
+          type: string
+        logo:
+          type: string
+        cgstRate:
+          type: number
+        sgstRate:
+          type: number
+        igstRate:
+          type: number
+        thankYouMessage:
+          type: string
+        authorizedSignatory:
+          type: string
+        signatureStyle:
+          type: string
+        signatureSize:
+          type: string
+        signatureColor:
+          type: string
+        showSignature:
+          type: boolean
+        showStamp:
+          type: boolean

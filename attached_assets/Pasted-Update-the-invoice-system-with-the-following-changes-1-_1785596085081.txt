@@ -1,0 +1,64 @@
+Update the invoice system with the following changes.
+
+1. Permanent Company Stamp
+- I will provide one Company Stamp image.
+- Save this stamp permanently in the application.
+- The stamp should automatically appear on every invoice without uploading it again.
+- Place the stamp in the blank area between the Payment Details section and the Manager/Authorized Signatory section on the left side.
+- Keep the same position on every invoice.
+- Resize it automatically to fit without changing the invoice layout or page height.
+- Preserve transparency and image quality.
+- Show the stamp in:
+  • Invoice Preview
+  • PDF Download
+  • Print Preview
+  • Printed Invoice
+
+2. Auto Signature Generator
+- Remove the signature image upload feature.
+- Add a text input named "Authorized Signatory Name".
+- Example:
+  Authorized Signatory Name: Ahmed Khan
+
+- When the user types the name, automatically convert it into a realistic handwritten signature using a signature font.
+- Do not display the typed text.
+- Display only the generated signature.
+
+- Add multiple professional signature font styles (at least 8).
+- Allow selecting the preferred signature style from a dropdown.
+- Remember the selected style for future invoices.
+
+3. Signature Placement
+- Automatically place the generated signature directly below the "Manager" text and above the "Authorized Signature" label.
+- Center-align the signature.
+- Automatically resize it so it looks natural.
+- Never overlap with other invoice content.
+
+4. Settings
+Create a new section called "Invoice Signature Settings".
+
+Include:
+- Authorized Signatory Name
+- Signature Style
+- Signature Size
+- Signature Color (Default Blue)
+- Show/Hide Signature
+- Show/Hide Company Stamp
+
+Save these settings permanently.
+
+5. Invoice Layout
+- Do NOT change page size.
+- Do NOT increase invoice height.
+- Do NOT move tables or totals.
+- Keep the existing invoice design exactly the same.
+
+6. Printing
+The permanent company stamp and generated signature must appear correctly in:
+- Invoice Preview
+- PDF Download
+- Print Preview
+- Printed Invoice
+
+Expected Result:
+Every invoice automatically shows the permanent company stamp. The user only types the authorized signatory name once in Settings, and every invoice automatically displays a professional handwritten signature in the correct location without uploading any signature image.
