@@ -71,19 +71,20 @@ export function buildInvoiceHtml(
 
   const signatoryHtml = settings.authorizedSignatory && showSig
     ? `<div style="text-align:center">
-        <div style="font-size:11px;color:#9ca3af;margin-bottom:4px">Manager</div>
+        <div style="font-size:13px;font-weight:600;color:#374151;margin-bottom:2px">For ${settings.guestHouseName}</div>
+        <div style="font-size:11px;color:#6b7280;margin-bottom:4px">Manager</div>
         <div style="font-family:'${sigFontFamily}',cursive;font-size:${sigFontSize};color:${sigColor};line-height:1.15">
           ${settings.authorizedSignatory}
         </div>
-        <div style="border-top:1px solid #d1d5db;padding-top:6px;margin-top:4px;width:144px;margin-left:auto;margin-right:auto">
-          <div style="font-size:11px;color:#9ca3af">Authorized Signature</div>
+        <div style="border-top:1px solid #9ca3af;padding-top:6px;margin-top:4px;width:160px;margin-left:auto;margin-right:auto">
+          <div style="font-size:11px;color:#6b7280">Authorized Signature</div>
         </div>
        </div>`
     : '';
 
   const stampHtml = stampSrc && showStamp
     ? `<div style="flex-shrink:0">
-        <img src="${stampSrc}" style="width:88px;height:88px;object-fit:contain;opacity:0.88;mix-blend-mode:multiply" />
+        <img src="${stampSrc}" style="width:96px;height:96px;object-fit:contain;opacity:0.92" />
        </div>`
     : '';
 

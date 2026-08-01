@@ -426,10 +426,10 @@ export default function Settings() {
               <div className="rounded-lg border border-border bg-gray-50 p-4">
                 <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wide font-medium">Company Stamp Preview</p>
                 <img
-                  src={`${import.meta.env.BASE_URL}company-stamp.jpg`}
+                  src={`${import.meta.env.BASE_URL}company-stamp.png`}
                   alt="Company Stamp"
                   className="w-20 h-20 object-contain"
-                  style={{ mixBlendMode: 'multiply', opacity: 0.88 }}
+                  style={{ opacity: 0.92 }}
                 />
               </div>
             </CardContent>

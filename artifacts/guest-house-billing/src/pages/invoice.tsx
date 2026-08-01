@@ -62,7 +62,7 @@ export default function Invoice() {
     window.print();
   };
 
-  const stampSrc = `${import.meta.env.BASE_URL}company-stamp.jpg`;
+  const stampSrc = `${import.meta.env.BASE_URL}company-stamp.png`;
 
   /**
    * Generate the invoice PDF, then:
@@ -454,14 +454,14 @@ export default function Invoice() {
 
               {/* Stamp left, Signatory right */}
               <div className="flex items-end justify-between mt-2 min-h-[90px]">
-                {/* Company Stamp – left side */}
+                {/* Company Stamp – left side (transparent PNG) */}
                 {showStamp ? (
                   <div className="flex-shrink-0" data-testid="company-stamp">
                     <img
                       src={stampSrc}
                       alt="Company Stamp"
-                      className="w-[88px] h-[88px] object-contain"
-                      style={{ mixBlendMode: 'multiply', opacity: 0.88 }}
+                      className="w-[96px] h-[96px] object-contain"
+                      style={{ opacity: 0.92 }}
                     />
                   </div>
                 ) : (
@@ -471,7 +471,10 @@ export default function Invoice() {
                 {/* Authorized Signatory – right side */}
                 {settings.authorizedSignatory && showSig ? (
                   <div className="text-center flex-shrink-0" data-testid="signatory-section">
-                    <p className="text-xs text-gray-400 mb-1">Manager</p>
+                    <p className="text-sm font-semibold text-gray-700 mb-0.5">
+                      For {settings.guestHouseName}
+                    </p>
+                    <p className="text-xs text-gray-500 mb-1">Manager</p>
                     <div
                       style={{
                         fontFamily: sigFontFamily,
@@ -484,8 +487,8 @@ export default function Invoice() {
                     >
                       {settings.authorizedSignatory}
                     </div>
-                    <div className="border-t border-gray-300 pt-1 mt-1 w-36 mx-auto">
-                      <p className="text-xs text-gray-400" data-testid="text-signatory">Authorized Signature</p>
+                    <div className="border-t border-gray-400 pt-1 mt-1 w-40 mx-auto">
+                      <p className="text-xs text-gray-500" data-testid="text-signatory">Authorized Signature</p>
                     </div>
                   </div>
                 ) : (
